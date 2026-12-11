@@ -7,10 +7,14 @@ from datetime import datetime
 client = TestClient(app)
 
 def test_health_check():
-    response = client.get("/health")
+    mock_connection = MagicMock()
+
+    with patch("app.main.get_connection", return_value=mock_connection):
+        response = client.get("/health")
 
     assert response.status_code == 200
-    assert response.json() == {"status":"ok"}
+    assert response.json() == {"status": "ok"}
+    mock_connection.close.assert_called_once()
 
 def test_create_transfer():
     mock_connection = MagicMock()
