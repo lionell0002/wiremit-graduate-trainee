@@ -8,6 +8,7 @@ A simple monet transfer service built with Python, FastAPI and PostgreSQL. It al
 
 * Python 3.12
 * FastAPI
+* uvicorn
 * PostgreSQL
 * Psycopg
 * Pytest
